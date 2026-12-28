@@ -35,3 +35,4 @@ export type QuantityUpdateResult =
   | { status: 'confirm-remove'; quantity: number }
   | { status: 'invalid'; quantity: number }
   | { status: 'noop'; quantity: number };
+

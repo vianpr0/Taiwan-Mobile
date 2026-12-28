@@ -2,9 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type ConfirmDialogVariant = 'default' | 'danger';
 
+export interface ConfirmSummaryRow {
+  label: string;
+  value: string;
+  emphasize?: boolean;
+}
+
 export interface ConfirmDialogOptions {
   title: string;
   description: string;
+  summaryRows?: ConfirmSummaryRow[];
   confirmLabel?: string;
   cancelLabel?: string;
   variant?: ConfirmDialogVariant;
@@ -105,3 +112,4 @@ export function useConfirmDialog(): UseConfirmDialogResult {
     clearError,
   };
 }
+

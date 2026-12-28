@@ -10,3 +10,4 @@ export const PRODUCTS: readonly Product[] = [
   { id: 7, name: 'USB隨身碟', price: 599, image: 'usb.jpg' },
   { id: 8, name: '桌面擴音器', price: 1599, image: 'speaker.jpg' },
 ];
+

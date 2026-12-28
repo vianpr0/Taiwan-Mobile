@@ -91,3 +91,4 @@ export async function submitCheckout(
     submittedAt: new Date().toISOString(),
   };
 }
+

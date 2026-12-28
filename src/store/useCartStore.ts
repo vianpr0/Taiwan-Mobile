@@ -264,3 +264,4 @@ export function selectTotalPrice(state: Pick<CartStoreState, 'items'>): number {
 export function getItemSubtotal(item: CartItem): number {
   return item.product.price * item.quantity;
 }
+

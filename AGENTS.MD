@@ -106,15 +106,15 @@ Merefactor halaman toko sederhana di [index.html](file:///h:/CODE/TAIWAN/index.h
 
 > **Menyelesaikan:** `問題6`, `問題7`, `問題15`, serta pemanfaatan field `image` produk.
 
-- [ ] **2.1** Pindahkan array 8 produk dari `index.html` (L317–L326) ke `src/data/products.js` (atau `.ts`) dengan struktur jelas (`id`, `name`, `price`, `image`, opsional `stock`/`category`).
-- [ ] **2.2** Buat helper/aset fallback gambar produk (SVG placeholder valid yang sudah memperbaiki bug `x="50"` pada L266) serta penanganan `onError` pada `<img>` agar tidak pernah menampilkan teks hardcoded `"圖片載入中..."`.
-- [ ] **2.3** Buat service async di `src/services/productService.js`:
+- [x] **2.1** Pindahkan array 8 produk dari `index.html` (L317–L326) ke `src/data/products.js` (atau `.ts`) dengan struktur jelas (`id`, `name`, `price`, `image`, opsional `stock`/`category`).
+- [x] **2.2** Buat helper/aset fallback gambar produk (SVG placeholder valid yang sudah memperbaiki bug `x="50"` pada L266) serta penanganan `onError` pada `<img>` agar tidak pernah menampilkan teks hardcoded `"圖片載入中..."`.
+- [x] **2.3** Buat service async di `src/services/productService.js`:
   - `fetchProducts({ signal })`: simulasi API dengan `Promise`, `setTimeout` yang bisa dibatalkan saat unmount (`AbortController`/cleanup), serta dukungan simulasi error.
   - `submitCheckout(items, { signal })`: simulasi API checkout dengan `try/catch`, validasi keranjang tidak kosong, serta error handling agar bisa diuji gagal & retry.
-- [ ] **2.4** Buat utilitas murni di `src/utils/`:
+- [x] **2.4** Buat utilitas murni di `src/utils/`:
   - `formatCurrency(value)`: format `NT$ 2,999` menggunakan `Intl.NumberFormat('zh-TW')` atau `toLocaleString()`.
   - `normalizeQuantity(rawValue, { min, max })`: parse integer aman (`Number`/`parseInt` base 10), tolak `NaN`/negatif/desimal/string non-angka agar tidak terjadi *string concatenation*.
-- [ ] **2.5** Hilangkan seluruh variabel global `var` dan panggilan `window.addEventListener('load', ...)` tanpa error handling.
+- [x] **2.5** Hilangkan seluruh variabel global `var` dan panggilan `window.addEventListener('load', ...)` tanpa error handling.
 
 **Goal Tahap 2:** Pengambilan data & checkout terisolasi di service layer dengan `async/await`, `try/catch`, cleanup timer, serta utilitas format/validasi yang reusable.
 
@@ -124,23 +124,23 @@ Merefactor halaman toko sederhana di [index.html](file:///h:/CODE/TAIWAN/index.h
 
 > **Menyelesaikan:** `問題6`, `問題10`, `問題11`, **Task 3**, dan **Task 5** (logika data).
 
-- [ ] **3.1** Buat store produk (`useProductStore`) untuk menyimpan `products`, `status` (`idle` | `loading` | `success` | `error`), `error`, dan aksi `loadProducts()` yang mencegah duplicate fetch saat `status === 'loading'`.
-- [ ] **3.2** Buat store keranjang (`useCartStore`) dengan **immutable state updates** (tanpa `.push()`/`.splice()`/`+=` langsung pada objek state) dan opsional persistensi `localStorage`:
+- [x] **3.1** Buat store produk (`useProductStore`) untuk menyimpan `products`, `status` (`idle` | `loading` | `success` | `error`), `error`, dan aksi `loadProducts()` yang mencegah duplicate fetch saat `status === 'loading'`.
+- [x] **3.2** Buat store keranjang (`useCartStore`) dengan **immutable state updates** (tanpa `.push()`/`.splice()`/`+=` langsung pada objek state) dan opsional persistensi `localStorage`:
   - `items`: array `{ product, quantity }`
   - `addToCart(product, quantity = 1)`: menambah unit sesuai `quantity` (mendukung penambahan **lebih dari 1 / kelipatan** sekaligus).
   - `updateQuantity(productId, delta)`: mengubah kuantitas secara *functional/immutable* agar klik cepat/beruntun tidak kehilangan pembaruan; pastikan angka tervalidasi sebagai `number`.
   - `setQuantity(productId, nextQuantity)`: menetapkan kuantitas secara langsung (mis. ketik `5`, `10`, atau kelipatan tertentu) tanpa bug *string concatenation*.
   - `removeFromCart(productId)`: menghapus item berdasarkan `id`.
   - `clearCart()`: mengosongkan keranjang setelah checkout sukses.
-- [ ] **3.3** Implementasi **Task 3** lewat derived state / selector / getter:
+- [x] **3.3** Implementasi **Task 3** lewat derived state / selector / getter:
   - `totalQuantity`: jumlah **seluruh unit** di keranjang (`sum(item.quantity)`).
   - `totalItems`: jumlah jenis produk unik (`items.length`).
   - `totalPrice`: total harga seluruh keranjang (`sum(item.price * item.quantity)`).
   - `getItemSubtotal(item)`: subtotal per baris item (`item.price * item.quantity`).
-- [ ] **3.4** Implementasi **Task 5** (aturan update kuantitas kelipatan):
+- [x] **3.4** Implementasi **Task 5** (aturan update kuantitas kelipatan):
   - Dukung perubahan dengan step custom (mis. `1`, `2`, `5`, `10`) maupun input angka langsung.
-  - Jika user mengubah kuantitas menjadi `<= 0` lewat tombol `-` di qty `1` atau input `0`, picu **dialog konfirmasi hapus** (jangan langsung hapus diam-diam).
-- [ ] **3.5** Buat custom hooks / composables modular:
+  - Jika user mengubah kuantitas menjadi `<= 0` lewat tombol `-` di qty `1` atau input `0`, picu **dialog konfirmasi hapus** (jangan langsung hapus diam-diam). *(Logika store mengembalikan `{ status: 'confirm-remove' }` tanpa menghapus item; integrasi UI dialog di Tahap 5.)*
+- [x] **3.5** Buat custom hooks / composables modular:
   - `useDebounce(value, delay = 300)`
   - `useProductSearch(products)` (trim, case-insensitive, hasil tersaring + jumlah hasil)
   - `useToast()` (antrean notifikasi, auto-dismiss, cleanup timer)
@@ -154,19 +154,19 @@ Merefactor halaman toko sederhana di [index.html](file:///h:/CODE/TAIWAN/index.h
 
 > **Menyelesaikan:** `問題8`, `問題9`, `問題13`, dan **Task 4**.
 
-- [ ] **4.1** Buat komponen `Header`:
+- [x] **4.1** Buat komponen `Header`:
   - Judul toko (`精品商店`)
   - Tombol keranjang semantik `<button>` (menggantikan `<div class="cart-icon">`) dengan `aria-label` dan badge `totalQuantity` (**Task 3**).
-- [ ] **4.2** Implementasi **Task 4** — komponen `SearchBar`:
+- [x] **4.2** Implementasi **Task 4** — komponen `SearchBar`:
   - `<input type="search">` dengan placeholder jelas, ikon cari, dan tombol **Clear (×)** saat kata kunci terisi.
   - Terapkan `useDebounce` (~250–300 ms) agar tidak memfilter/render ulang berlebihan di setiap ketikan.
   - Pencarian *case-insensitive* dan mengabaikan spasi awal/akhir (`.trim().toLowerCase()`).
   - Tampilkan jumlah hasil yang cocok dan tombol reset jika hasil kosong (`EmptyState`).
-- [ ] **4.3** Buat komponen `ProductGrid` & `ProductCard` (menyatukan `renderProducts()` dan `renderFilteredProducts()` yang sebelumnya duplikat, tanpa `innerHTML` maupun inline `onclick`):
+- [x] **4.3** Buat komponen `ProductGrid` & `ProductCard` (menyatukan `renderProducts()` dan `renderFilteredProducts()` yang sebelumnya duplikat, tanpa `innerHTML` maupun inline `onclick`):
   - Tampilkan gambar produk (dengan fallback SVG valid), nama produk, dan harga terformat (`NT$ 2,999`).
   - Tambahkan kontrol **pilih kuantitas** (opsional `-` / input angka / `+` atau step kelipatan) di kartu produk sebelum klik tombol tambah (**Task 5**).
-  - Tombol `加入購物車` memanggil `addToCart(product, qty)` lalu memicu **toast notifikasi** (**Task 2**).
-- [ ] **4.4** Buat komponen state katalog: `LoadingState` (skeleton/spinner) dan `ErrorState` (pesan error + tombol **Coba Lagi**).
+  - Tombol `加入購物車` memanggil `addToCart(product, qty)` lalu memicu **toast notifikasi** (**Task 2**). *(Pemanggilan `showToast()` sudah terpasang; UI `ToastContainer` akan dirender di Tahap 5.)*
+- [x] **4.4** Buat komponen state katalog: `LoadingState` (skeleton/spinner) dan `ErrorState` (pesan error + tombol **Coba Lagi**).
 
 **Goal Tahap 4:** Katalog produk tampil rapi & aman dari XSS, pencarian produk berjalan mulus dengan debounce & empty state, serta pengguna dapat menambah 1 maupun banyak unit produk sekaligus.
 
@@ -176,25 +176,25 @@ Merefactor halaman toko sederhana di [index.html](file:///h:/CODE/TAIWAN/index.h
 
 > **Menyelesaikan:** `問題10`, `問題11`, `問題12`, `問題16`, **Task 1**, **Task 2**, **Task 3**, dan **Task 5**.
 
-- [ ] **5.1** Buat komponen `ToastContainer` / `ToastNotification` (**Task 2**):
+- [x] **5.1** Buat komponen `ToastContainer` / `ToastNotification` (**Task 2**):
   - Muncul otomatis setiap kali item berhasil ditambahkan ke keranjang (menampilkan nama produk & jumlah unit yang ditambahkan).
   - Dukung juga varian `success`, `info`, dan `error` (mis. setelah item dihapus, kuantitas diperbarui, checkout sukses/gagal).
   - Dilengkapi auto-dismiss (mis. 2.5–3 detik), tombol tutup manual, dukungan multiple toast beruntun (stack/queue), serta `role="status"` / `aria-live="polite"`.
-- [ ] **5.2** Buat komponen `ConfirmDialog` reusable (**Task 1** — ganti semua `alert()` / `confirm()` bawaan):
+- [x] **5.2** Buat komponen `ConfirmDialog` reusable (**Task 1** — ganti semua `alert()` / `confirm()` bawaan):
   - Mendukung mode **Hapus Item**: menampilkan nama & kuantitas produk yang akan dihapus, tombol Batal & Konfirmasi Hapus.
   - Mendukung mode **Checkout**: menampilkan ringkasan pesanan (daftar/jumlah jenis produk, **total unit**, dan **total harga** terformat), tombol Batal & Konfirmasi Checkout.
   - Selama API checkout berjalan: tampilkan spinner/status loading di tombol konfirmasi dan **disable** tombol tutup/konfirmasi agar tidak terjadi *double submit*.
   - Aksesibilitas: `role="dialog"`, `aria-modal="true"`, tutup dengan tombol `Escape` (kecuali saat loading), klik backdrop, dan manajemen fokus.
-- [ ] **5.3** Buat komponen `CartDrawer` (sidebar keranjang) + `Backdrop` overlay:
+- [x] **5.3** Buat komponen `CartDrawer` (sidebar keranjang) + `Backdrop` overlay:
   - Perbaiki bug **`問題16`**: jangan deteksi klik luar via `document` listener tanpa cleanup yang rentan `e.target` lepas; gunakan overlay `Backdrop` dengan `onClick` + `useEffect`/`onUnmounted` cleanup untuk listener tombol `Escape`.
   - Gunakan layout **flex column**: header (judul + total kuantitas unit + tombol tutup `<button aria-label>`) tetap di atas, daftar item scrollable di tengah, dan footer (`CartSummary` + tombol `結帳`) tetap di bawah.
   - Disable tombol `結帳` jika keranjang kosong atau sedang proses checkout.
-- [ ] **5.4** Buat komponen `CartItem`:
+- [x] **5.4** Buat komponen `CartItem`:
   - Thumbnail gambar produk, nama produk, harga satuan terformat, dan **subtotal baris** (`price × qty`).
   - Kontrol kuantitas (**Task 5**): tombol `-`, `<input type="number" min="1">` untuk ketik kuantitas bebas/kelipatan langsung, tombol `+`, dan opsional pilihan step (`+1` / `+5` / `+10`) dengan pembaruan akurat & tervalidasi.
   - Tombol **Hapus (`刪除`)** yang sebelumnya *dead code* di `removeFromCart()`, kini memicu `ConfirmDialog` (**Task 1**).
   - Menekan `-` saat kuantitas bernilai `1` juga memicu `ConfirmDialog` hapus (tidak langsung hilang dan tidak menutup sidebar!).
-- [ ] **5.5** Buat komponen `CartSummary` (**Task 3**):
+- [x] **5.5** Buat komponen `CartSummary` (**Task 3**):
   - Tampilkan **total kuantitas unit** (`共 X 件商品`), jumlah jenis produk (opsional), dan **total harga** (`NT$ X,XXX`) terformat rapi.
 
 **Goal Tahap 5:** Seluruh alur interaksi keranjang lengkap — tambah item memunculkan toast, hapus item & checkout melewati dialog konfirmasi aksesibel dengan loading/error handling, total kuantitas tampil akurat di header & drawer, update kuantitas kelipatan berjalan mulus, dan sidebar tidak pernah tertutup sendiri secara tidak sengaja.
@@ -205,16 +205,16 @@ Merefactor halaman toko sederhana di [index.html](file:///h:/CODE/TAIWAN/index.h
 
 > **Menyelesaikan:** `問題1`, `問題2`, `問題3`, `問題4`, `問題5`, `問題14`, dan seluruh kekurangan style.
 
-- [ ] **6.1** Perbaiki **`問題1`**: ganti `width: 1200px` pada `.container` menjadi `max-width: 1200px; width: 100%; margin: 0 auto; padding: clamp(12px, 2.5vw, 24px);`.
-- [ ] **6.2** Perbaiki **`問題2`**: ganti `float: right` pada `.cart-icon` dengan Flexbox di `.header` (`display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;`).
-- [ ] **6.3** Perbaiki **`問題3` & `問題4`** (mobile-first responsive):
+- [x] **6.1** Perbaiki **`問題1`**: ganti `width: 1200px` pada `.container` menjadi `max-width: 1200px; width: 100%; margin: 0 auto; padding: clamp(12px, 2.5vw, 24px);`.
+- [x] **6.2** Perbaiki **`問題2`**: ganti `float: right` pada `.cart-icon` dengan Flexbox di `.header` (`display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;`).
+- [x] **6.3** Perbaiki **`問題3` & `問題4`** (mobile-first responsive):
   - Grid produk: `1` kolom (`<= 480px`), `2` kolom (`481px–768px`), `3` kolom (`769px–1024px`), `4` kolom (`> 1024px`) — atau `repeat(auto-fill, minmax(220px, 1fr))`.
   - Sidebar keranjang: `width: min(400px, 100vw)` dengan animasi GPU `transform: translateX(100%)` → `translateX(0)` (menggantikan `right: -400px`).
   - `SearchBar` dan kontrol kartu menyesuaikan layar kecil tanpa horizontal overflow.
-- [ ] **6.4** Perbaiki **`問題5`**: ratakan selector CSS (tidak ada rantai 4 level `.container .products-grid .product-card .product-image`); gunakan CSS Variables (`--color-primary`, `--color-danger`, `--radius-*`, `--shadow-*`) dan perbaiki SVG placeholder (`x="50"`).
-- [ ] **6.5** Rapikan badge `.cart-count` agar tidak terpotong saat angka `>= 100` (`min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;`).
-- [ ] **6.6** Tambahkan state interaktif lengkap (`:hover`, `:focus-visible`, `:disabled`) pada semua tombol, kartu, dan input; gunakan HTML semantik (`<header>`, `<main>`, `<section>`, `<aside>`, `<button>`).
-- [ ] **6.7** Selesaikan **`問題14`**: hapus listener `resize` kosong; jika benar-benar diperlukan untuk kebutuhan UI tertentu, pasang debounce dan cleanup saat unmount.
+- [x] **6.4** Perbaiki **`問題5`**: ratakan selector CSS (tidak ada rantai 4 level `.container .products-grid .product-card .product-image`); gunakan CSS Variables (`--color-primary`, `--color-danger`, `--radius-*`, `--shadow-*`) dan perbaiki SVG placeholder (`x="50"`).
+- [x] **6.5** Rapikan badge `.cart-count` agar tidak terpotong saat angka `>= 100` (`min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;`).
+- [x] **6.6** Tambahkan state interaktif lengkap (`:hover`, `:focus-visible`, `:disabled`) pada semua tombol, kartu, dan input; gunakan HTML semantik (`<header>`, `<main>`, `<section>`, `<aside>`, `<button>`).
+- [x] **6.7** Selesaikan **`問題14`**: hapus listener `resize` kosong; jika benar-benar diperlukan untuk kebutuhan UI tertentu, pasang debounce dan cleanup saat unmount.
 
 **Goal Tahap 6:** Layout responsif tanpa horizontal scroll di viewport `360px`–`1440px+`, CSS bersih & datar berbasis design tokens, kontras/state interaktif lengkap, dan navigasi keyboard berjalan baik.
 

@@ -19,6 +19,7 @@ interface ProductStoreState {
 }
 
 let activeRequestId = 0;
+let activeSignal: AbortSignal | undefined;
 
 export const useProductStore = create<ProductStoreState>()((set, get) => ({
   products: [],
@@ -29,11 +30,12 @@ export const useProductStore = create<ProductStoreState>()((set, get) => ({
   loadProducts: async (options = {}) => {
     const { signal, force = false, shouldFail = false, delayMs } = options;
 
-    if (!force && get().status === 'loading') {
+    if (!force && get().status === 'loading' && !activeSignal?.aborted) {
       return;
     }
 
     const requestId = ++activeRequestId;
+    activeSignal = signal;
     set({ status: 'loading', error: null });
 
     try {
@@ -43,6 +45,7 @@ export const useProductStore = create<ProductStoreState>()((set, get) => ({
         return;
       }
 
+      activeSignal = undefined;
       set({
         products,
         status: 'success',
@@ -53,6 +56,8 @@ export const useProductStore = create<ProductStoreState>()((set, get) => ({
       if (requestId !== activeRequestId) {
         return;
       }
+
+      activeSignal = undefined;
 
       if (isAbortError(error)) {
         set((state) => ({
@@ -76,3 +81,4 @@ export const useProductStore = create<ProductStoreState>()((set, get) => ({
     }));
   },
 }));
+
